@@ -41,6 +41,25 @@ final class StarterContractTest extends TestCase
     }
 
     #[Test]
+    public function it_builds_the_admin_theme_where_the_capell_admin_panel_loads_it(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $provider = (string) file_get_contents($root.'/vendor/capell-app/admin/src/Providers/Filament/AdminPanelProvider.php');
+
+        self::assertSame(1, preg_match("/->viteTheme\\('([^']+)', '([^']+)'\\)/", $provider, $theme), 'The Capell admin panel no longer declares a Vite theme.');
+        [, $themeInput, $buildDirectory] = $theme;
+
+        $package = json_decode((string) file_get_contents($root.'/package.json'), true, flags: JSON_THROW_ON_ERROR);
+        $buildScript = $package['scripts']['build'] ?? '';
+        self::assertStringContainsString('vite build --config vite.config.filament.js', $buildScript, 'npm run build must build the admin theme, or the admin panel renders without its styles.');
+
+        $config = (string) file_get_contents($root.'/vite.config.filament.js');
+        self::assertStringContainsString("'".$themeInput."'", $config);
+        self::assertStringContainsString("buildDirectory: '".$buildDirectory."'", $config);
+        self::assertFileExists($root.'/'.$themeInput);
+    }
+
+    #[Test]
     public function it_points_a_new_project_at_the_installer_after_generating_the_key(): void
     {
         $steps = $this->composerManifest()['scripts']['post-create-project-cmd'] ?? [];
