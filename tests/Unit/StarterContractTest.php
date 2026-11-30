@@ -60,6 +60,31 @@ final class StarterContractTest extends TestCase
     }
 
     #[Test]
+    public function npm_run_build_writes_the_admin_theme_manifest_the_admin_panel_reads(): void
+    {
+        // Laravel Cloud and Forge run `npm run build` on a new site; this runs the real build.
+        $root = dirname(__DIR__, 2);
+        self::assertDirectoryExists($root.'/node_modules', 'Run npm ci before this test: it runs the real npm run build.');
+
+        $manifest = $root.'/public/build/filament/manifest.json';
+        @unlink($manifest);
+
+        exec('cd '.escapeshellarg($root).' && npm run build 2>&1', $output, $exitCode);
+
+        self::assertSame(0, $exitCode, implode(PHP_EOL, $output));
+        self::assertFileExists($manifest);
+
+        $entries = json_decode((string) file_get_contents($manifest), true, flags: JSON_THROW_ON_ERROR);
+        self::assertArrayHasKey('resources/css/filament/admin/theme.css', $entries);
+
+        $css = (string) file_get_contents($root.'/public/build/filament/'.$entries['resources/css/filament/admin/theme.css']['file']);
+        // Utilities only Capell's own admin views use: without them the dashboard and header lose their layout.
+        foreach (['.sr-only', '.lg\\:hidden', '.max-lg\\:hidden'] as $utility) {
+            self::assertStringContainsString($utility, $css);
+        }
+    }
+
+    #[Test]
     public function it_points_a_new_project_at_the_installer_after_generating_the_key(): void
     {
         $steps = $this->composerManifest()['scripts']['post-create-project-cmd'] ?? [];
