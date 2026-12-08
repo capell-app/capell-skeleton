@@ -4,8 +4,21 @@ A minimal Laravel 13 application with the public Capell CMS foundation already
 wired to a Filament admin panel. Use it to evaluate Capell without first
 assembling a fresh Laravel app by hand.
 
-Capell packages are distributed under the Capell licence. Paid Marketplace
-packages use authenticated Composer access after purchase.
+## Licences
+
+A project created from this skeleton receives these licences:
+
+- The project scaffolding (this repository: the application code, configuration
+  and tests) is MIT. It is yours to change and keep private. See `LICENSE`.
+- The five Capell CMS foundation packages (Core, Admin, Frontend, Installer and
+  Marketplace) are MIT.
+- The free add-on packages it requires (Theme Foundation, Layout Builder, Block
+  Library, Navigation and Welcome Tour) are MIT.
+- Paid Marketplace packages need a Pro licence and use authenticated Composer
+  access after purchase.
+
+Run `composer licenses` in your project to see the licence of every installed
+package.
 
 ## Create a project
 
