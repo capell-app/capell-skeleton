@@ -13,7 +13,9 @@ A project created from this skeleton receives these licences:
 - The five Capell CMS foundation packages (Core, Admin, Frontend, Installer and
   Marketplace) are MIT.
 - The free add-on packages it requires (Theme Foundation, Layout Builder, Block
-  Library, Navigation and Welcome Tour) are MIT.
+  Library, Navigation and Welcome Tour) are published today under the
+  proprietary licence. They move to MIT with the next Capell Packages release;
+  new projects receive MIT versions once that release is tagged.
 - Paid Marketplace packages need a Pro licence and use authenticated Composer
   access after purchase.
 
