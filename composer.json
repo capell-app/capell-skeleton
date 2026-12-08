@@ -4,7 +4,7 @@
     "type": "project",
     "description": "Deployable Capell skeleton for Laravel Cloud.",
     "keywords": ["laravel", "capell", "cms", "skeleton"],
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.4",
         "laravel/framework": "^13.8",
