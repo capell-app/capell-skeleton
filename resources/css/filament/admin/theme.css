@@ -8,7 +8,6 @@
 @source '../../../../vendor/capell-app/block-library/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/core/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/frontend/resources/views/**/*.blade.php';
-@source '../../../../vendor/capell-app/installer/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/layout-builder/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/marketplace/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/navigation/resources/views/**/*.blade.php';
