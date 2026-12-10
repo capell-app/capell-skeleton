@@ -117,25 +117,10 @@ final class StarterContractTest extends TestCase
             JSON_THROW_ON_ERROR,
         );
 
-        // laravel/boost is left out of require-dev while every laravel/mcp release is blocked by
-        // Composer's security advisories; install-agent-context.php skips the set-up without it.
-        self::assertArrayNotHasKey('laravel/boost', $composer['require-dev']);
+        self::assertArrayHasKey('laravel/boost', $composer['require-dev']);
         self::assertContains(
             '@php scripts/install-agent-context.php',
             $composer['scripts']['post-create-project-cmd'],
-        );
-        $project = sys_get_temp_dir().'/capell-skeleton-agent-context-'.bin2hex(random_bytes(4));
-        mkdir($project.'/scripts', 0777, true);
-        copy(dirname(__DIR__, 2).'/scripts/install-agent-context.php', $project.'/scripts/install-agent-context.php');
-        exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($project.'/scripts/install-agent-context.php').' 2>&1', $output, $exitCode);
-        unlink($project.'/scripts/install-agent-context.php');
-        rmdir($project.'/scripts');
-        rmdir($project);
-
-        self::assertSame(0, $exitCode);
-        self::assertStringContainsString(
-            'Skipped the AI agent set-up: Laravel Boost is not installed. Run "composer require --dev laravel/boost"',
-            implode(PHP_EOL, $output),
         );
         self::assertNotEmpty($boost['agents']);
         self::assertTrue($boost['guidelines']);
