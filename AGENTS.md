@@ -6,7 +6,7 @@ This is a Laravel application with the Capell CMS installed from `capell-app/*` 
 
 - If Capell is not installed yet, run `php artisan capell:install`. Without a terminal to answer questions, pass every value: `php artisan capell:install --no-interaction --preset=marketing --url=http://localhost:8000 --name="Site Admin" --email=admin@example.com --password=<password>`.
 - Run `php artisan capell:doctor` to see what is installed and what needs attention.
-- Read the Capell skills that Laravel Boost installed for your agent (from `capell-app/*` packages) before writing Capell code. Run `php artisan boost:install` again after you add or remove a Capell package, so the guidelines and skills match what is installed.
+- If Laravel Boost is installed, read the Capell skills it installed for your agent (from `capell-app/*` packages) before writing Capell code, and run `php artisan boost:install` again after you add or remove a Capell package. Without it, add it with `composer require --dev laravel/boost` and `php artisan boost:install`.
 
 ## Build the site the reusable way
 
