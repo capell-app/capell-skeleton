@@ -10,7 +10,7 @@ A project created from this skeleton receives these licences:
 
 - The project scaffolding (this repository: the application code, configuration
   and tests) is MIT. It is yours to change and keep private. See `LICENSE`.
-- The five Capell CMS foundation packages (Core, Admin, Frontend, Installer and
+- The four Capell CMS foundation packages (Core, Admin, Frontend and
   Marketplace) are MIT.
 - The free add-on packages it requires (Theme Foundation, Layout Builder, Block
   Library, Navigation and Welcome Tour) are published today under the
@@ -50,7 +50,7 @@ Open the public site at `http://localhost:8000` and the admin panel at
 The starter does not record sign-in history. Install the optional Login Audit
 package if you want a record of who signed in and when.
 
-The installer runs real preflight checks before it mutates the application. If
+`capell:install` runs real preflight checks before it mutates the application. If
 a requirement or writable path is missing, fix the reported failure and rerun
 the same command.
 
@@ -69,8 +69,8 @@ or removing a Capell package.
 - Laravel 13 and a normal application-owned `app/`, `routes/`, and `resources/`
   tree.
 - Stable `capell-app/*` packages for Core, Admin, Frontend, the Foundation
-  theme, Layout Builder, Block Library, Navigation, Welcome Tour, Installer,
-  and Marketplace.
+  theme, Layout Builder, Block Library, Navigation, Welcome Tour and
+  Marketplace.
 - A committed Capell-aware Filament panel provider.
 - SQLite-ready local defaults plus database cache, session, queue, and user
   migrations.

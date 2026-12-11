@@ -31,13 +31,13 @@ final class StarterContractTest extends TestCase
             'capell-app/theme-foundation' => '^1.0',
             'capell-app/layout-builder' => '^1.0',
             'capell-app/block-library' => '^1.0',
-            'capell-app/installer' => '^1.0',
             'capell-app/marketplace' => '^1.0',
             'capell-app/navigation' => '^1.0',
             'capell-app/welcome-tour' => '^1.0',
         ], $capellRequirements);
         self::assertArrayNotHasKey('capell-app/capell', $requirements);
         self::assertArrayNotHasKey('capell-app/foundation-theme', $requirements);
+        self::assertArrayNotHasKey('capell-app/installer', $requirements);
     }
 
     #[Test]
