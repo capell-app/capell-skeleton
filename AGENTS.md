@@ -4,7 +4,7 @@ This is a Laravel application with the Capell CMS installed from `capell-app/*` 
 
 ## Before you change anything
 
-- If Capell is not installed yet, run `php artisan capell:install`. Without a terminal to answer questions, pass every value: `php artisan capell:install --no-interaction --preset=marketing --url=http://localhost:8000 --name="Site Admin" --email=admin@example.com --password=<password>`.
+- If Capell is not installed yet, run `php artisan capell:install`. Without a terminal to answer questions, pass every value: `php artisan capell:install --no-interaction --preset=marketing --url=http://localhost:8000 --admin-email=admin@example.com`. The install creates the administrator with a generated password and prints a one-time sign-in link; run `php artisan capell:user admin@example.com` for a new one.
 - Run `php artisan capell:doctor` to see what is installed and what needs attention.
 - Read the Capell skills that Laravel Boost installed for your agent (from `capell-app/*` packages) before writing Capell code. Run `php artisan boost:install` again after you add or remove a Capell package, so the guidelines and skills match what is installed.
 
