@@ -167,6 +167,16 @@ final class StarterContractTest extends TestCase
     }
 
     #[Test]
+    public function it_ships_an_mit_licence_file_that_matches_the_composer_licence(): void
+    {
+        $licence = dirname(__DIR__, 2).'/LICENSE';
+
+        self::assertSame('MIT', $this->composerManifest()['license'] ?? null);
+        self::assertFileExists($licence);
+        self::assertStringContainsString('Permission is hereby granted, free of charge', (string) file_get_contents($licence));
+    }
+
+    #[Test]
     public function it_resolves_the_free_baseline_only_from_packagist(): void
     {
         self::assertArrayNotHasKey('repositories', $this->composerManifest());
