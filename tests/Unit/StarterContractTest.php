@@ -207,9 +207,10 @@ final class StarterContractTest extends TestCase
         self::assertStringContainsString('--publish', $readme);
         self::assertStringContainsString('php artisan capell:doctor', $readme);
         self::assertStringContainsString('http://localhost:8000/admin', $readme);
-        self::assertStringContainsString('Capell packages are distributed under the Capell licence.', $readme);
-        self::assertStringContainsString('Paid Marketplace', $readme);
-        self::assertStringContainsString('authenticated Composer access after purchase.', $readme);
+        self::assertStringContainsString('is MIT. It is yours to change and keep private.', $readme);
+        self::assertStringContainsString('Marketplace) are MIT.', $readme);
+        self::assertStringContainsString('Paid Marketplace packages need a Pro licence', $readme);
+        self::assertStringContainsString('authenticated Composer', $readme);
     }
 
     #[Test]
