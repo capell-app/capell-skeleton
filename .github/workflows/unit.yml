@@ -16,4 +16,10 @@ jobs:
           tools: composer
       # The Unit suite reads vendor/ and this repository's files; it needs no database, so skip the install scripts.
       - run: composer install --no-interaction --no-scripts --prefer-dist
+      # StarterContractTest runs the real npm build; the admin theme CSS scans vendor/capell-app, so install after composer.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
       - run: vendor/bin/phpunit --testsuite Unit
