@@ -81,8 +81,10 @@ if ($lockPath === null) {
     $directory = sys_get_temp_dir().'/capell-alignment-'.bin2hex(random_bytes(6));
     mkdir($directory);
     copy($manifest, $directory.'/composer.json');
-    // Resolution only: no download, no scripts, no plugins, no platform check. A fresh resolution ignores any committed lock.
-    [$status, $output] = run('composer update --no-install --no-scripts --no-plugins --no-interaction --ignore-platform-reqs --no-audit', $directory);
+    // Resolution only: no download, no scripts, no plugins. Extensions of the runner are ignored, the starter's own PHP pin
+    // (config.platform.php) is not, so a Foundation package that raises its PHP floor is held back here as it would be in an install.
+    // A fresh resolution ignores any committed lock.
+    [$status, $output] = run('composer update --no-install --no-scripts --no-plugins --no-interaction --ignore-platform-req="ext-*" --no-audit', $directory);
     $lockPath = $directory.'/composer.lock';
     if ($status !== 0 || ! is_file($lockPath)) {
         fwrite(STDERR, "Composer could not resolve the starter's dependencies (exit {$status}):\n{$output}\n");
