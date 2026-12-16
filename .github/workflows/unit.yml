@@ -1,0 +1,19 @@
+name: Unit tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          tools: composer
+      # The Unit suite reads vendor/ and this repository's files; it needs no database, so skip the install scripts.
+      - run: composer install --no-interaction --no-scripts --prefer-dist
+      - run: vendor/bin/phpunit --testsuite Unit
