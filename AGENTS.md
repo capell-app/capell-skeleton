@@ -2,7 +2,7 @@
 
 Laravel app with Capell installed from `capell-app/*` packages. You own `app/`, `config/`, `resources/`, `routes/`, `database/`, `tests/`. Never edit `vendor/`; extend Capell through its registries, makers and packages.
 
-- Not installed: `php artisan capell:install`. Without a terminal pass every value; check flags with `--help`, e.g. `capell:install --no-interaction --site-name="My site" --admin-email=admin@example.com --url=http://localhost:8000`. The admin gets a generated password and a one-time sign-in link.
+- Not installed: `php artisan capell:install`. Without a terminal pass every value; check flags with `--help`, e.g. `php artisan capell:install --no-interaction --site-name="My site" --admin-email=admin@example.com --url=http://localhost:8000`. The admin gets a generated password and a one-time sign-in link.
 - `php artisan capell:doctor` shows what needs attention. Read the Capell skills Boost installed; rerun `php artisan boost:install` after adding or removing a Capell package.
 
 Build the reusable way, in this order, never one-off HTML:
