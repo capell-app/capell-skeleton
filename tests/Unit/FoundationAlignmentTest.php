@@ -96,6 +96,17 @@ final class FoundationAlignmentTest extends TestCase
         self::assertStringContainsString('could not resolve', $output);
     }
 
+    #[Test]
+    public function it_removes_the_temporary_directory_of_a_fresh_resolution(): void
+    {
+        $this->requireComposer();
+        $before = glob(sys_get_temp_dir().'/capell-alignment-*') ?: [];
+
+        $this->check('--composer-json='.$this->manifest(withInstaller: false));
+
+        self::assertSame([], array_values(array_diff(glob(sys_get_temp_dir().'/capell-alignment-*') ?: [], $before)));
+    }
+
     /** @return array{0: int, 1: string} */
     private function check(string $argument): array
     {
@@ -166,7 +177,8 @@ final class FoundationAlignmentTest extends TestCase
     {
         exec('composer --version 2>&1', $ignored, $status);
         if ($status !== 0) {
-            self::markTestSkipped('Composer is not on PATH.');
+            // CI must prove the fresh resolution; a missing Composer there is a broken runner, not a reason to skip.
+            getenv('CI') === false ? self::markTestSkipped('Composer is not on PATH.') : self::fail('Composer is not on PATH in CI, so the fresh-resolution tests cannot run.');
         }
     }
 }
