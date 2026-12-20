@@ -85,6 +85,28 @@ final class StarterContractTest extends TestCase
     }
 
     #[Test]
+    public function a_plain_cloud_build_writes_the_package_cache_and_the_frontend_stylesheet_inputs(): void
+    {
+        // Laravel Cloud's default build is `composer install`, `npm ci` and `npm run build`, with nothing added.
+        // Production answers every request with HTTP 500 without the package cache, and the build emits no Capell
+        // stylesheet unless the frontend entry CSS is generated before Vite runs.
+        $scripts = $this->composerManifest()['scripts'];
+        $afterAutoload = $scripts['post-autoload-dump'];
+
+        self::assertContains('@php artisan capell:package-cache --ansi', $afterAutoload);
+        self::assertGreaterThan(
+            array_search('@php artisan package:discover --ansi', $afterAutoload, true),
+            array_search('@php artisan capell:package-cache --ansi', $afterAutoload, true),
+            'The package cache is built from the discovered packages, so it follows package:discover.',
+        );
+
+        $package = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/package.json'), true, flags: JSON_THROW_ON_ERROR);
+        $build = (string) ($package['scripts']['build'] ?? '');
+
+        self::assertStringStartsWith('php artisan capell:frontend-install', $build, 'npm run build must generate the Capell frontend entry CSS and Vite inputs before it runs Vite (.npmrc skips lifecycle scripts, so a prebuild hook would not run).');
+    }
+
+    #[Test]
     public function it_points_a_new_project_at_the_installer_after_generating_the_key(): void
     {
         $steps = $this->composerManifest()['scripts']['post-create-project-cmd'] ?? [];
