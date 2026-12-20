@@ -123,8 +123,10 @@ the scaffold profiles and install commands.
 The same repository shape works on Laravel Cloud. Configure the database and
 application URL in the environment, use `composer install && npm ci && npm run
 build` as the build path, and run migrations plus `capell:install` from the
-deployment workflow. Commercial package credentials belong in Cloud secrets,
-never in this repository.
+deployment workflow. That build alone writes the Capell package cache
+(`composer install`) and the frontend stylesheet (`npm run build`); add no extra
+build lines. `scripts/check-plain-cloud-build.php` checks it. Commercial package
+credentials belong in Cloud secrets, never in this repository.
 
 ## Verify the starter
 

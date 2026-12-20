@@ -1,0 +1,33 @@
+name: Plain Cloud build
+
+on:
+  pull_request:
+    paths: [composer.json, package.json, vite.config.js, scripts/check-plain-cloud-build.php, .github/workflows/plain-cloud-build.yml]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 6 * * *'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # What Laravel Cloud gives a build: the production environment and a reachable but empty database.
+      APP_ENV: production
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          tools: composer
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - run: echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      # Laravel Cloud's default build command, nothing added.
+      - run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+      - run: npm ci --audit false
+      - run: npm run build
+      - run: php scripts/check-plain-cloud-build.php
