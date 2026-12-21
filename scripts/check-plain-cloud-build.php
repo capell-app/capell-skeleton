@@ -12,6 +12,9 @@ declare(strict_types=1);
  *     ("The Capell package manifest cache is missing"), so the deployment fails its startup probe;
  *   - the Capell frontend stylesheet in the Vite build: without it the home page is unstyled.
  *
+ *   - the Foundation theme's scripts and fonts under public/vendor/capell-theme-foundation: the theme only registers
+ *     its publish tag once installed, so without a build-time copy /vendor/capell-theme-foundation/* answers 404.
+ *
  * Run it from the project root after those three commands, under the production environment and with an empty,
  * reachable database (DB_DATABASE=:memory:), as Cloud builds:
  *
@@ -34,6 +37,12 @@ if (! is_string($frontend)) {
     $problems[] = 'public/build/manifest.json has no resources/css/capell/frontend.css entry: npm run build must generate the Capell frontend stylesheet first.';
 } elseif (! is_file($root.'/public/build/'.$frontend)) {
     $problems[] = 'public/build/'.$frontend.' is listed in the Vite manifest but was not written.';
+}
+
+foreach (['manifest.json', 'fonts/Archivo-Variable.woff2'] as $asset) {
+    if (is_dir($root.'/vendor/capell-app/theme-foundation') && ! is_file($root.'/public/vendor/capell-theme-foundation/'.$asset)) {
+        $problems[] = 'public/vendor/capell-theme-foundation/'.$asset.' is missing: composer install must run scripts/publish-foundation-assets.php.';
+    }
 }
 
 // Serve /up the way production does: as a web request, so a missing cache is an error and not discovered on demand.
