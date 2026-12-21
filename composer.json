@@ -62,7 +62,8 @@
             "@php artisan package:discover --ansi",
             "@php artisan capell:package-cache --ansi",
             "@php artisan filament:upgrade",
-            "@php artisan vendor:publish --tag=capell-frontend-assets --ansi --force"
+            "@php artisan vendor:publish --tag=capell-frontend-assets --ansi --force",
+            "@php scripts/publish-foundation-assets.php"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
