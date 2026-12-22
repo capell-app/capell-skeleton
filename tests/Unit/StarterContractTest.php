@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
+use Capell\Core\Console\Commands\InstallCommand;
 use Capell\Marketplace\Jobs\AbstractMarketplaceOperationJob;
 use Capell\Marketplace\Jobs\ResumeMarketplaceInstallFlowJob;
 use PHPUnit\Framework\Attributes\Test;
@@ -258,14 +259,27 @@ final class StarterContractTest extends TestCase
         self::assertIsString($readme);
         self::assertStringContainsString('composer create-project capell-app/capell-skeleton', $readme);
         self::assertStringContainsString('php artisan capell:install', $readme);
-        self::assertStringContainsString('--preset=', $readme);
-        self::assertStringContainsString('--publish', $readme);
         self::assertStringContainsString('php artisan capell:doctor', $readme);
         self::assertStringContainsString('http://localhost:8000/admin', $readme);
         self::assertStringContainsString('is MIT. It is yours to change and keep private.', $readme);
         self::assertStringContainsString('Marketplace) are MIT.', $readme);
         self::assertStringContainsString('Paid Marketplace packages need a Pro licence', $readme);
         self::assertStringContainsString('authenticated Composer', $readme);
+    }
+
+    #[Test]
+    public function it_names_only_install_options_that_the_command_has(): void
+    {
+        $readme = (string) file_get_contents(dirname(__DIR__, 2).'/README.md');
+        $start = (int) strpos($readme, '`capell:install` asks');
+        $section = substr($readme, $start, (int) strpos($readme, 'capell:doctor', $start) - $start);
+        preg_match_all('/`--([a-z-]+)/', $section, $named);
+
+        $signature = (string) (new ReflectionClass(InstallCommand::class))->getDefaultProperties()['signature'];
+        preg_match_all('/\{--([a-z-]+)/', $signature, $offered);
+
+        self::assertNotEmpty($named[1]);
+        self::assertSame([], array_values(array_diff($named[1], $offered[1])));
     }
 
     #[Test]
