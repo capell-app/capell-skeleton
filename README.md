@@ -38,9 +38,9 @@ php artisan capell:install
 the site name, its address, the first administrator, whether to start with sample
 content, and a final confirmation. It then migrates the database, installs Capell
 and builds the frontend, so `php artisan serve` is all that remains. Pass
-`--preset=<suite>` to choose the site type without being asked (for example
-`--preset=marketing`), and `--publish` to publish the draft pages as soon as the
-install finishes. The full option list is in the
+`--site-type=<type>` to choose the site type without being asked (for example
+`--site-type=marketing`), and `--demo` to add sample content. Add `--plan` to
+see what the install would do without changing anything. The full option list is in the
 [install guide](https://docs.capell.app/getting-started/install/).
 
 Run `php artisan capell:doctor` to confirm the result, then `php artisan serve`.
