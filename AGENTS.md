@@ -8,7 +8,7 @@ Laravel app with Capell installed from `capell-app/*` packages. You own `app/`, 
 Build the reusable way, in this order, never one-off HTML:
 1. Content: SiteSpec file. `capell:site-spec-import <file> --diff` previews; without `--diff` applies. `capell:site-spec-export` exports.
 2. Look: theme. `capell:make:theme <key> --local`, then `capell:themes:validate`.
-3. Sections: Layout Builder widgets and Block Library blocks in `/admin`.
+3. Sections: Layout Builder widgets and blocks in `/admin`.
 4. Behaviour: `capell:make --list`; own packages under `packages/` (`capell:make:extension`).
 5. Marketplace: `composer require capell-app/<package>`, then `capell:extension-install capell-app/<package>`.
 

@@ -28,9 +28,8 @@ final class StarterContractTest extends TestCase
             'capell-app/core' => '^1.0',
             'capell-app/admin' => '^1.0',
             'capell-app/frontend' => '^1.0',
-            'capell-app/theme-foundation' => '^1.0',
-            'capell-app/layout-builder' => '^1.0',
-            'capell-app/block-library' => '^1.0',
+            'capell-app/theme-foundation' => '^1.0.64',
+            'capell-app/layout-builder' => '^1.0.65',
             'capell-app/marketplace' => '^1.0',
             'capell-app/navigation' => '^1.0',
             'capell-app/welcome-tour' => '^1.0',
@@ -38,6 +37,40 @@ final class StarterContractTest extends TestCase
         self::assertArrayNotHasKey('capell-app/capell', $requirements);
         self::assertArrayNotHasKey('capell-app/foundation-theme', $requirements);
         self::assertArrayNotHasKey('capell-app/installer', $requirements);
+    }
+
+    #[Test]
+    public function it_does_not_require_a_package_that_another_requirement_replaces(): void
+    {
+        $required = array_keys($this->composerManifest()['require']);
+        $replaced = [];
+
+        foreach ($required as $package) {
+            $manifest = dirname(__DIR__, 2).'/vendor/'.$package.'/composer.json';
+
+            if (! is_file($manifest)) {
+                continue;
+            }
+
+            $replaces = json_decode((string) file_get_contents($manifest), true, flags: JSON_THROW_ON_ERROR)['replace'] ?? [];
+
+            foreach (array_intersect(array_keys($replaces), $required) as $obsolete) {
+                $replaced[] = $obsolete.' is replaced by '.$package;
+            }
+        }
+
+        self::assertSame([], $replaced);
+    }
+
+    #[Test]
+    public function every_capell_view_path_in_the_admin_theme_exists(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $css = (string) file_get_contents($root.'/resources/css/filament/admin/theme.css');
+        preg_match_all("#@source '\.\./\.\./\.\./\.\./(vendor/capell-app/[^*']+)/\*\*#", $css, $matches);
+
+        self::assertNotEmpty($matches[1]);
+        self::assertSame([], array_values(array_filter($matches[1], static fn (string $path): bool => ! is_dir($root.'/'.$path))));
     }
 
     #[Test]

@@ -5,7 +5,7 @@
 @source '../../../../storage/capell/tailwind-classes.txt';
 
 @source '../../../../vendor/capell-app/admin/resources/views/**/*.blade.php';
-@source '../../../../vendor/capell-app/block-library/resources/views/**/*.blade.php';
+@source '../../../../vendor/capell-app/layout-builder/resources/modules/block-library/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/core/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/frontend/resources/views/**/*.blade.php';
 @source '../../../../vendor/capell-app/layout-builder/resources/views/**/*.blade.php';
