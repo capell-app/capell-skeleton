@@ -6,7 +6,6 @@
     "guidelines": true,
     "mcp": true,
     "packages": [
-        "capell-app/block-library",
         "capell-app/core",
         "capell-app/layout-builder",
         "capell-app/navigation",

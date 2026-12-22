@@ -12,8 +12,8 @@ A project created from this skeleton receives these licences:
   and tests) is MIT. It is yours to change and keep private. See `LICENSE`.
 - The four Capell CMS foundation packages (Core, Admin, Frontend and
   Marketplace) are MIT.
-- The free add-on packages it requires (Theme Foundation, Layout Builder, Block
-  Library, Navigation and Welcome Tour) are published today under the
+- The free add-on packages it requires (Theme Foundation, Layout Builder,
+  Navigation and Welcome Tour) are published today under the
   proprietary licence. They move to MIT with the next Capell Packages release;
   new projects receive MIT versions once that release is tagged.
 - Paid Marketplace packages need a Pro licence and use authenticated Composer
@@ -69,7 +69,7 @@ or removing a Capell package.
 - Laravel 13 and a normal application-owned `app/`, `routes/`, and `resources/`
   tree.
 - Stable `capell-app/*` packages for Core, Admin, Frontend, the Foundation
-  theme, Layout Builder, Block Library, Navigation, Welcome Tour and
+  theme, Layout Builder, Navigation, Welcome Tour and
   Marketplace.
 - A committed Capell-aware Filament panel provider.
 - SQLite-ready local defaults plus database cache, session, queue, and user
